@@ -8,7 +8,10 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100%;height:100%;overflow:hidden;background:#000}
 #bg-video{position:fixed;top:50%;left:50%;min-width:100%;min-height:100%;transform:translate(-50%,-50%);object-fit:cover;z-index:0}
-.overlay{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.45)}
+.overlay{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.45);cursor:pointer}
+.unmute-hint{font-family:'Segoe UI',system-ui,sans-serif;font-size:clamp(.8rem,2vw,1.2rem);color:rgba(255,255,255,.7);margin-top:2rem;padding:.5rem 1rem;border:1px solid rgba(255,255,255,.3);border-radius:20px;animation:fade 2s ease-in-out infinite;transition:opacity .3s}
+.unmute-hint.hidden{opacity:0;pointer-events:none}
+@keyframes fade{0%,100%{opacity:.5}50%{opacity:1}}
 .alert-text{font-family:'Segoe UI',system-ui,sans-serif;font-size:clamp(2rem,8vw,6rem);font-weight:900;color:#ff1744;text-align:center;text-transform:uppercase;letter-spacing:.05em;text-shadow:0 0 40px rgba(255,23,68,.8),0 0 80px rgba(255,23,68,.4);animation:pulse 1.5s ease-in-out infinite;padding:0 1rem}
 .sub{font-family:'Courier New',monospace;font-size:clamp(.9rem,2.5vw,1.6rem);color:#fff;margin-top:1.5rem;padding:.6rem 1.2rem;border:2px solid rgba(255,23,68,.6);border-radius:8px;background:rgba(255,23,68,.15);letter-spacing:.08em}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.75;transform:scale(1.03)}}
@@ -21,11 +24,17 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000}
 <div class="overlay">
 <div class="alert-text">Subdomain Takeover Alert !!!</div>
 <div class="sub">angiday.j2team.dev</div>
+<div class="unmute-hint" id="hint">Click anywhere to unmute</div>
 </div>
 <script>
 const v=document.getElementById('bg-video');
+const hint=document.getElementById('hint');
 v.play().catch(()=>{});
-document.addEventListener('click',()=>v.play().catch(()=>{}));
+document.addEventListener('click',()=>{
+  v.muted=false;
+  v.play().catch(()=>{});
+  hint.classList.add('hidden');
+},{once:true});
 </script>
 </body>
 </html>
